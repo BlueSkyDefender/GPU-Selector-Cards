@@ -100,9 +100,9 @@ The **Start:** row sits above the search box in **3. Mods**.
 
 - Every **Play** on a mod or map pack uses them, mixes too. Steam games don't, and neither do a few games that bring their own engine.
 - **Continue** is not used for mixes.
-- Saves are kept per mod and per port family.
+- Saves are kept per mod and per port family. Each Mix keeps its own saves too.
 - DSDA-Doom, PrBoom-plus RT, Woof!, Nugget and Cherry only continue their own saves.
-- The ZDoom ports share saves. An older port may not load a newer port's save, so keep one ZDoom port per mod.
+- The ZDoom ports share saves. An older port may not load a newer port's save. Switched ports? The status line says which port made your last save.
 - **Continue** works on UZDoom, GZDoom, LZDoom, ZDoom 2.8.1, Zandronum, GZDoom RT, DSDA-Doom, PrBoom-plus RT, Woof!, Nugget, Cherry, Chocolate, Crispy and International Doom (Heretic, Hexen and Strife too).
 - **Pistol start** needs GZDoom 4.12 or newer on the GZDoom ports.
 - **Continue** keeps the class you saved with.

@@ -53,6 +53,19 @@ Something the card needs but the guide has no field for? Don't work around it. T
 1. **Downloads:** GitHub release files when you can. Every other file needs a `sha256`.
 2. **Licenses:** only use projects whose makers allow it. Name them on the card (`author`, credits).
 3. **Text:** short numbered lines, one idea per line. No em dashes. Only claims from the project's own docs.
+   Write so people with ADHD or dyslexia can read it at a glance:
+   - **Tips and (i) notes:** a short numbered title, then 1 to 3 short lines (about 45 characters each), then a blank line before the next title.
+   - **Longer help:** short bullets, the first words in bold. No walls of text.
+   - Example of a good tip:
+
+   ```
+   1. Standard build
+   For online games.
+
+   2. Add-on build
+   Singleplayer only.
+   It may trigger anti-cheat.
+   ```
 4. **Size:** a card is 625 pixels tall at most. Use tabs (`ui.modes`) instead of long lists. (Only Cards on the House have no limit.)
 5. **Layout:** each topic gets its own tab, like `About | Use | Notes`. At most one short guide per tab. Never stack guides.
 6. **Notice:** only for a real, important warning from the project's own docs. Never a notice you made up, like "made by AI" or "untested".

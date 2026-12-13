@@ -1239,7 +1239,8 @@
     <li>Other ports: left out, and the status line says so. A custom port uses its <code>startArgs</code> <code>"class"</code> group.</li>
     </ol></li>
   <li>They are used for that Play only. They are never saved into the game's entry in the Games list.</li>
-  <li>Mix plays use them too, except Continue. A mix shares its map pack's save folder, so Continue is left out for mixes, and the status line says so.</li>
+  <li>Mix plays use them too, except Continue (left out for mixes, and the status line says so). A mix keeps its own save folder, so Continue on the map pack alone never loads a save that needs the mix's mods. Its first Play copies the map pack's earlier saves into it once.</li>
+  <li>The ZDoom ports share a mod's save folder. Continue on another ZDoom port than last time adds a note naming the port the save is likely from.</li>
   <li>Built-in ports:
     <ol>
     <li>Skill: <code>-skill</code>, 1 to 5. Other numbers are left out, with a note.</li>
