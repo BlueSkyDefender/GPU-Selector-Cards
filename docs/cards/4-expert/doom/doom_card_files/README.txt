@@ -33,7 +33,7 @@ dinput8.dll
   Source code:
   https://github.com/BlueSkyDefender/GPU-Selector-Cards/tree/main/source/laser-dot
 
-  SHA256: 6a7c272ada2f0af27a36f0525ab6707cd5c9626ee0da1863211b570a4293431f
+  SHA256: fef2fec9abe77720096fdf2b6b13072b20e7563911a6eab9cf5a9febcba7662e
 
 License: PolyForm Noncommercial 1.0.0 (both DLLs). See LICENSE.md in each
 source folder above.

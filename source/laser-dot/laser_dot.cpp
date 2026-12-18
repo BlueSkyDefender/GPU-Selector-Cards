@@ -1347,18 +1347,36 @@ static bool IsCrosshairDraw(GLsizei count, const void* offset)
     // Crosshairs are square. Up to 95% of the screen height: mods like Precise Crosshair grow it
     // a lot up close. Full-screen flashes (wider than tall) and centered HUD text do not count.
     const bool square = quadWidth >= quadHeight * 0.8f && quadHeight >= quadWidth * 0.8f;
-    // 1. A square crosshair, centered sideways, anywhere in the middle half of the screen: mods like
-    //    Precise Crosshair move it up or down and grow it (up to 4x up close). Its image's own offset
-    //    can be a pixel or two off, and growing scales that too.
-    const float slack = size * 0.12f > 2.f ? size * 0.12f : 2.f;
-    const bool moved = square && size >= 2.f && size <= height * 0.95f && std::fabs(cx - width * 0.5f) <= slack &&
-                       std::fabs(cy - height * 0.5f) <= height * 0.25f;
-    // 2. A small crosshair of any shape on the exact middle of the screen: games like Hedon have
-    //    wide, tall or line-shaped ones, some hung from their top edge. HUD text never sits there.
-    const float midX = width * 0.5f;
-    const float midY = height * 0.5f;
-    const bool onMiddle = size >= 1.f && size <= height * 0.15f &&
-                          left <= midX + 2.f && right >= midX - 2.f && top <= midY + 2.f && bottom >= midY - 2.f;
+    // The 3D modes that draw each eye smaller (Side by Side full 3 and squished 4, column interleaved 13:
+    // half width; Top and Bottom 11, row interleaved 12: half height): UZDoom still places its 2D layer,
+    // crosshair included, in whole-screen positions and lets the eye's viewport squeeze it. There the
+    // eye picture's own size is tried first (as before), then the whole screen (the eye made whole again).
+    // Without this the crosshair was never found in those modes: not moved to its depth, not hidden for the dot.
+    const bool halfWidth = settings.vrMode == 3 || settings.vrMode == 4 || settings.vrMode == 13;
+    const bool halfHeight = settings.vrMode == 11 || settings.vrMode == 12;
+    const int tries = halfWidth || halfHeight ? 2 : 1;
+    bool moved = false;
+    bool onMiddle = false;
+    for (int attempt = 0; attempt < tries && !moved && !onMiddle; ++attempt)
+    {
+        if (attempt == 1)
+        {
+            width *= halfWidth ? 2.f : 1.f;
+            height *= halfHeight ? 2.f : 1.f;
+        }
+        // 1. A square crosshair, centered sideways, anywhere in the middle half of the screen: mods like
+        //    Precise Crosshair move it up or down and grow it (up to 4x up close). Its image's own offset
+        //    can be a pixel or two off, and growing scales that too.
+        const float slack = size * 0.12f > 2.f ? size * 0.12f : 2.f;
+        moved = square && size >= 2.f && size <= height * 0.95f && std::fabs(cx - width * 0.5f) <= slack &&
+                std::fabs(cy - height * 0.5f) <= height * 0.25f;
+        // 2. A small crosshair of any shape on the exact middle of the screen: games like Hedon have
+        //    wide, tall or line-shaped ones, some hung from their top edge. HUD text never sits there.
+        const float midX = width * 0.5f;
+        const float midY = height * 0.5f;
+        onMiddle = size >= 1.f && size <= height * 0.15f &&
+                   left <= midX + 2.f && right >= midX - 2.f && top <= midY + 2.f && bottom >= midY - 2.f;
+    }
     const bool found = moved || onMiddle;
     if (moved)
     {

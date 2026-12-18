@@ -53,7 +53,7 @@ You need Visual Studio 2026 with C++ (any edition).
 1. Run `build.bat`.
 2. It writes `dinput8.dll`.
 3. It is built the same way every time (`/Brepro`), so its SHA256 matches the one in the DOOM card:
-   `6a7c272ada2f0af27a36f0525ab6707cd5c9626ee0da1863211b570a4293431f`
+   `fef2fec9abe77720096fdf2b6b13072b20e7563911a6eab9cf5a9febcba7662e`
 4. `build.bat log` makes a test build instead: it writes a log to `%TEMP%\uzdoom_laserdot.log`, and Ctrl+O saves a strip of each eye's picture for measuring. Its SHA256 is different.
 
 ## Safety
